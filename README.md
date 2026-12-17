@@ -35,7 +35,10 @@ Out of scope: DMX transmission, RDM, Art-Net/sACN input, WLED setup, authenticat
 | Button: all on/off | 18 | To GND, internal pull-up, debounced 30 ms |
 | I2C SDA / SCL | 21 / 22 | LCD at 0x3F or 0x27, auto-detected |
 
-Target: classic ESP32 (esp32dev). GPIO17 conflicts with PSRAM on WROVER modules, so a module without PSRAM is assumed. All pins and levels are in `src/config.h`. Upload and monitor port is COM9 (`platformio.ini`).
+Target: classic ESP32 (esp32dev). GPIO17 conflicts with PSRAM on WROVER modules, so a module without PSRAM is assumed. All pins and levels are in `src/config.h`.
+I used my multipurpose board, which already included a DMX connection, but the project needs only an RS485 and XLR connector. Here is the minimalist schematic:
+
+![DMX2WLED Webpage](doc/DMX2WLED_Schematic.png)
 
 ## 4. Software architecture
 
@@ -208,7 +211,7 @@ The last line shows online, offline and not-yet-contacted fixtures. Button actio
 
 ## 13. Build and dependencies
 
-- PlatformIO, framework Arduino, board `esp32dev`. Default platform is the official `espressif32` (Arduino core 2.0.x). A second environment, `esp32dev_core3`, uses the pioarduino platform (core 3.3 or later). The DMX library supports both.
+- framework Arduino EDE 2.0, board `ESP32-WROOM-DA`. 
 - Libraries: `Dmx_ESP32` (GitHub, devarishi7), ArduinoJson 7, LiquidCrystal\_I2C (marcoschwartz). Built-in: WiFi, WebServer, HTTPClient, ESPmDNS, LittleFS, Preferences, Wire.
 - The web page is part of the firmware, so no filesystem image needs to be uploaded.
 
