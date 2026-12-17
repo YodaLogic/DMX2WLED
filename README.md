@@ -1,5 +1,5 @@
 # DMX to WLED Bridge
-ESP32 firmware (PlatformIO, Arduino framework) · Status: first implementation, not yet verified on hardware
+ESP32 firmware (Arduino framework)
 
 ## 1. Purpose and scope
 
