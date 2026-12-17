@@ -244,3 +244,6 @@ Suggested acceptance tests on hardware: DMX present and lost; two channels chang
 - Art-Net or sACN input as an alternative to the cable.
 - Over-the-air firmware update.
 
+## 17. HTML Page
+![DMX2WLED Webpage](doc/DMX2WLED_Webpage.png)
+
